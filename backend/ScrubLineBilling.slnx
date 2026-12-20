@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScrubLine.Data/ScrubLine.Data.csproj" />
+    <Project Path="src/ScrubLine.Domain/ScrubLine.Domain.csproj" />
+    <Project Path="src/ScrubLine.Web/ScrubLine.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScrubLine.Tests/ScrubLine.Tests.csproj" />
+  </Folder>
+</Solution>

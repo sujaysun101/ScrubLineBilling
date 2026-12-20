@@ -1,0 +1,52 @@
+@page "/"
+@using Microsoft.EntityFrameworkCore
+@using ScrubLine.Data
+@using ScrubLine.Domain
+@inject IDbContextFactory<ScrubLineDbContext> DbFactory
+
+<h2>Claims</h2>
+
+@if (_claims is null)
+{
+    <p>Loading...</p>
+}
+else if (_claims.Count == 0)
+{
+    <p>No claims yet. Claims are created through the import API.</p>
+}
+else
+{
+    <table style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th style="text-align:left; padding: 0.4rem;">Patient ref</th>
+                <th style="text-align:left; padding: 0.4rem;">Payer</th>
+                <th style="text-align:left; padding: 0.4rem;">Service date</th>
+                <th style="text-align:left; padding: 0.4rem;">Charge</th>
+                <th style="text-align:left; padding: 0.4rem;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var claim in _claims)
+            {
+                <tr>
+                    <td style="padding: 0.4rem;">@claim.PatientRef</td>
+                    <td style="padding: 0.4rem;">@claim.PayerName</td>
+                    <td style="padding: 0.4rem;">@claim.ServiceDate</td>
+                    <td style="padding: 0.4rem;">@claim.ChargeAmount</td>
+                    <td style="padding: 0.4rem;">@claim.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Claim>? _claims;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        _claims = await db.Claims.AsNoTracking().OrderBy(c => c.ServiceDate).ToListAsync();
+    }
+}
