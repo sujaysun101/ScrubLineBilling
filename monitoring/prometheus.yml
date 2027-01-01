@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: sieve-scrub
+    static_configs:
+      - targets: ["sieve-scrub:8084"]
+    metrics_path: /metrics
